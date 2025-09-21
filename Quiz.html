@@ -62,9 +62,30 @@
     }
 
     /* Responsive */
+    @media (max-width: 400px) {
+      .container { padding: 10px; }
+      button { font-size: 12px; }
+      h1, h2 { font-size: 20px; }
+      .timer { font-size: 16px; }
+    }
+    
     @media (max-width: 600px) {
       .container { padding: 15px; }
       button { font-size: 14px; }
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 15px; }
+      h1, h2 { font-size: 24px; }
+      button { font-size: 16px; }
+      .timer { font-size: 18px; }
+    }
+
+    @media (max-width: 1024px) {
+      .container { padding: 20px; }
+      h1, h2 { font-size: 28px; }
+      button { font-size: 18px; }
+      .timer { font-size: 20px; }
     }
   </style>
 </head>
@@ -244,6 +265,12 @@
     document.getElementById("resultPage").classList.remove("hidden");
     document.getElementById("result").textContent = message;
     document.getElementById("attemptInfo").textContent = `Attempts: ${currentAttempt}/${maxAttempts}`;
+  }
+
+  // Auto Submit After Time Up
+  function autoSubmit(){
+    alert("Time is up! Your quiz will be submitted automatically.");
+    submitQuiz();
   }
 
   // Retake Quiz
